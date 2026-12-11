@@ -1,1 +1,38 @@
+# Credenciais e variáveis de ambiente (CRÍTICO para chaves de API)
+.env
+.env.*
+*.pem
+*.key
 
+# Bases de dados com informações pessoais (LGPD / Privacidade)
+*Respostas ao formulário*.csv
+texto_candidatos*.csv
+classificacao_candidatos*.csv
+Analise_Candidatos*.xlsx
+
+# Ambientes virtuais
+venv/
+.venv/
+env/
+ENV/
+
+# Cache e arquivos compilados do Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Jupyter Notebook / Google Colab checkpoints
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# IDEs e editores
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Arquivos do sistema operacional
+.DS_Store
+Thumbs.db
