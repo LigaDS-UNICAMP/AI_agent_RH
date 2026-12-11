@@ -1,117 +1,67 @@
-# 📊 [Nome do Projeto]
+# 🤖 AI HR — Automatização de Processos Seletivos com IA e NLP
 
-![UNICAMP](https://img.shields.io/badge/Institui%C3%A7%C3%A3o-UNICAMP-red)
-![LigaDS](https://img.shields.io/badge/Liga-LigaDS-blue)
-![Python](https://img.shields.io/badge/Python-3.11+-blue?logo=python)
-![Streamlit](https://img.shields.io/badge/Streamlit-App-FF4B4B?logo=streamlit)
-![Status](https://img.shields.io/badge/Status-Em%20Desenvolvimento-yellow)
-
-> **Resumo Executivo:** Escreva aqui em 2 ou 3 linhas qual problema de negócio ou pesquisa este projeto resolve, qual base de dados foi utilizada e qual o principal entregável (ex: modelo preditivo, dashboard interativo, análise de segmentação).
-
-🔗 **[Acesse o Dashboard Interativo (Live Demo)](#)** *(adicione o link do Streamlit Cloud quando publicar)*
+## 📌 Visão Geral do Projeto
+O **AI HR** é uma solução de inteligência artificial e Processamento de Linguagem Natural (NLP) desenvolvida para otimizar e dar escala ao processo seletivo da **Liga de Data Science da Unicamp**[cite: 34, 36]. A partir das respostas discursivas e comportamentais preenchidas pelos candidatos no formulário de inscrição, o pipeline realiza o pré-processamento linguístico, gera resumos executivos dos perfis e classifica automaticamente a afinidade de cada candidato com as áreas internas da organização (**RH**, **Projetos**, **Marketing** e **Training**)[cite: 35, 39, 40, 41].
 
 ---
 
-## 📌 Contexto e Objetivos
+## 🎯 Objetivos e Arquitetura do Pipeline
+O projeto está estruturado em quatro etapas principais[cite: 37]:
 
-Explique brevemente o cenário do problema e liste os objetivos principais do projeto:
-
-- **Objetivo 1:** Realizar a limpeza, tratamento e análise exploratória dos dados (EDA).
-- **Objetivo 2:** Identificar padrões e gerar insights acionáveis sobre [tema].
-- **Objetivo 3:** Construir e validar um modelo de Machine Learning / aplicação interativa.
-
----
-
-## 🗂️ Estrutura do Repositório
-
-```text
-├── data/               # Bases de dados brutas e tratadas (.csv, .parquet)
-├── images/             # Gráficos e capturas de tela utilizados na documentação
-├── notebook/           # Jupyter Notebooks com a exploração e modelagem
-├── src/                # Scripts Python da aplicação (ex: app.py em Streamlit)
-├── .gitignore          # Arquivos ignorados pelo controle de versão
-├── requirements.txt    # Dependências e bibliotecas do projeto
-└── README.md           # Documentação principal do projeto
-```
+1. **Avaliação de Fit Cultural e Coleta:** Estruturação das respostas objetivas (escala Likert de colaboração, liderança, priorização e trabalho em equipe) e discursivas coletadas via formulário[cite: 35, 37].
+2. **Pré-Processamento de Texto (NLP):** Limpeza das respostas abertas utilizando `spaCy` (`pt_core_news_sm`) e `Unidecode` para remoção de acentos, normalização em minúsculas, eliminação de caracteres especiais, remoção de *stopwords* e lematização em português[cite: 35, 39].
+3. **Agente de Sumarização de Perfis:** Utilização do modelo **Llama 3.3 (`llama-3.3-70b-versatile`)** via **LangChain** e **API da Groq** para sintetizar as motivações, experiências e competências de cada candidato em um resumo objetivo de até 5 linhas[cite: 35, 40].
+4. **Classificação Multidimensional e Ranking Automatizado:** Avaliação de compatibilidade por meio de engenharia de prompts estruturada em JSON, atribuindo uma pontuação de **0 a 100** para cada uma das quatro áreas da Liga, indicando a área principal sugerida e gerando uma justificativa analítica[cite: 35, 41]. Ao final, os resultados são exportados para uma planilha Excel estilizada (`Analise_Candidatos_Visual_Melhorado.xlsx`) com formatação condicional em mapa de calor[cite: 35].
 
 ---
 
-## 🚀 Cronograma de Desenvolvimento (Sprints)
-
-### 🔹 Sprint 1 — Entendimento do Problema e Análise Exploratória (EDA)
-- **Fonte dos Dados:** [Nome do Dataset e link]
-- **Principais etapas:** Tratamento de valores ausentes, análise de distribuições, correlações e levantamento de hipóteses.
-- **Notebook:** `notebook/01_exploracao_dados.ipynb`
-
-### 🔹 Sprint 2 — Modelagem e Avaliação
-- **Abordagem:** [Regressão / Classificação / Clusterização]
-- **Métricas avaliadas:** [Ex: RMSE, R², F1-Score, ROC-AUC]
-- **Resultado:** O modelo [Nome do Modelo] atingiu [valor da métrica], superando o baseline em [X%].
-
-### 🔹 Sprint 3 — Deploy e Visualização Interativa
-- **Ferramenta:** Streamlit (`src/app.py`)
-- **Funcionalidades:** Filtros dinâmicos, visualização de KPIs e simulação de previsões em tempo real.
+## ⚙️ Tecnologias e Bibliotecas Utilizadas
+* **Linguagem:** Python 3.10+
+* **Processamento de Linguagem Natural (NLP):** `spaCy` (modelo `pt_core_news_sm`), `Unidecode`
+* **IA Generativa e Orquestração:** `langchain-openai`, `langchain-core` (integrados ao modelo `llama-3.3-70b-versatile` via API Groq)
+* **Manipulação de Dados e Exportação:** `pandas`, `XlsxWriter`
+* **Ambiente de Desenvolvimento:** Google Colab / Jupyter Notebook[cite: 35]
 
 ---
 
-## 💡 Principais Insights e Resultados
+## 🚀 Como Executar o Projeto
 
-*(Substitua pelos gráficos salvos na pasta `images/` e destaque as descobertas mais relevantes)*
-
-![Exemplo de Gráfico](images/seu_grafico_aqui.png)
-
-- **Insight 1:** [Descreva uma descoberta clara apoiada pelos números].
-- **Insight 2:** [Descreva outra descoberta relevante].
-
----
-
-## ▶️ Como Executar Localmente (Passo a Passo)
-
-> **Pré-requisitos:** Ter o [Python](https://www.python.org/downloads/) (marque *"Add python.exe to PATH"* na instalação) e o [Git](https://git-scm.com/downloads) instalados no computador.
-
-1. **Abra o terminal na pasta desejada:**
-   * No Windows, abra o Explorador de Arquivos, entre na pasta onde deseja salvar o projeto (ex: `Documentos`), clique na barra de endereço lá em cima, digite `cmd` e pressione **Enter**.
-
-2. **Baixe o projeto (clone) e entre na pasta dele:**
-   *(Execute um comando por vez, apertando **Enter** após cada linha)*
+1. **Clone o repositório:**
    ```bash
-   git clone https://github.com/LigaDS-UNICAMP/[nome-do-repositorio].git
-   ```
-   ```bash
-   cd [nome-do-repositorio]
+   git clone [https://github.com/seu-usuario/ai-hr.git](https://github.com/seu-usuario/ai-hr.git)
+   cd ai-hr
    ```
 
-3. **Crie um ambiente virtual isolado (`venv`):**
+2. **Crie e ative um ambiente virtual:**
    ```bash
    python -m venv venv
+   # No Linux/macOS:
+   source venv/bin/activate
+   # No Windows:
+   venv\Scripts\activate
    ```
 
-4. **Ative o ambiente virtual:**
-   * **No Windows (Prompt de Comando / CMD):**
-```bash
-venv\Scripts\activate
-```
-   * **No Linux / macOS:**
-```bash
-source venv/bin/activate
-```
-   *(Você saberá que funcionou quando aparecer `(venv)` no início da linha do terminal.)*
-
-5. **Instale as bibliotecas necessárias:**
+3. **Instale as dependências e o modelo linguístico em português:**
    ```bash
    pip install -r requirements.txt
+   python -m spacy download pt_core_news_sm
    ```
 
-6. **Execute a aplicação interativa:**
-   ```bash
-   streamlit run src/app.py
+4. **Configure a chave de API da Groq:**
+   Crie um arquivo `.env` na raiz do projeto (não versionado) com a sua chave:
+   ```env
+   GROQ_API_KEY=sua_chave_api_groq_aqui
    ```
-   * Se o terminal pedir seu e-mail na primeira vez, basta apertar **Enter** em branco. O dashboard abrirá automaticamente no navegador (`http://localhost:8501`).
+
+5. **Execute o Notebook:**
+   Abra o notebook principal no Jupyter Notebook, VS Code ou Google Colab, aponte para o CSV de respostas dos candidatos e execute as células para gerar os resumos e a planilha final `Analise_Candidatos_Visual_Melhorado.xlsx`[cite: 35].
 
 ---
 
 ## 👥 Equipe Responsável
-
-- **[Nome do Membro 1]** — *Project Owner / Modelagem* · [GitHub](https://github.com/)
-- **[Nome do Membro 2]** — *Análise Exploratória / Visualização* · [GitHub](https://github.com/)
-- **Liga de Ciência de Dados (UNICAMP)** — *Gestão & Revisão Técnica*
+* **Gustavo S. B. Vieira** *(Responsável pelo Projeto)*
+* **Isaque Yikang Chen**
+* **Jomas**
+* **Sarah Tavares Nogueira Cabral**
+* **Tammy Kojima**
+* **Viga**[cite: 34, 35, 36]
